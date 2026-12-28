@@ -1,0 +1,221 @@
+* { box-sizing: border-box }
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #302f2a;
+  background: #faf9f6;
+  --accent: #de582e;
+  --border: #e9e6df;
+  --muted: #797972;
+}
+body, h1, h2, ul { margin: 0 }
+button, input { font: inherit; color: inherit }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+  transition: background .18s, color .18s, transform .18s;
+}
+button:disabled { cursor: default }
+button:enabled:active { transform: scale(.97) }
+button:focus-visible, input:focus-visible { outline: 3px solid #36827a; outline-offset: 2px }
+button:enabled:hover { color: var(--accent) }
+svg { flex-shrink: 0 }
+main { width: min(100% - 80px, 1040px); margin: auto; padding-bottom: 60px }
+header, nav, h1, h2, .task-heading, .dialog-heading, .record, .actions {
+  display: flex;
+  align-items: center;
+}
+header, .task-heading, .dialog-heading, .record { justify-content: space-between }
+header { height: 94px }
+h1 { font-size: 22px; gap: 10px; letter-spacing: .04em }
+h1 svg, h2 svg { color: var(--accent) }
+nav { font-size: 14px; color: #575750; gap: 13px }
+nav button:last-child { width: 44px; margin-right: -11px }
+nav button:first-child::after {
+  content: ""; height: 17px; width: 1px; background: #dedcd6; margin-left: 14px;
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  height: clamp(398px, 32vw, 448px);
+  border-radius: 26px;
+  overflow: hidden;
+  color: #352c26;
+  padding-bottom: 58px;
+  background: #f9d9c6;
+  animation: enter .5s ease-out;
+}
+.scene::before {
+  position: absolute;
+  bottom: 0;
+  width: max(100%, min(126%, 1040px));
+  aspect-ratio: 1200 / 510;
+  max-height: 100%;
+  z-index: -1;
+  content: "";
+  background: url("./landscape.svg") center / 100% 100% no-repeat;
+}
+@keyframes enter { from { opacity: .4; transform: translateY(6px) } }
+.icon { width: 44px; border-radius: 50%; color: #797974; flex-shrink: 0 }
+.expand { position: absolute; top: 15px; right: 15px; color: #665247 }
+.expand:hover { background: #ffffff70 }
+.modes {
+  display: flex;
+  background: #fffaf285;
+  border-radius: 40px;
+  padding: 4px;
+}
+.modes button {
+  border-radius: 32px;
+  min-height: 36px;
+  width: 86px;
+  color: #675649;
+  font-size: 15px;
+}
+.modes [aria-pressed="true"] {
+  color: #b83e18;
+  background: #fffefa;
+  box-shadow: 0 2px 6px #75421618;
+  font-weight: 600;
+}
+.clock {
+  font: 600 clamp(94px, 8.7vw, 120px)/1.12 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  margin: 13px 0 8px;
+  padding-right: .045em;
+}
+.subject, .controls, .count, .check span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.subject { font-size: 16px; gap: 8px; color: #493729; max-width: 70% }
+.subject span, .task-name span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.controls { margin-top: 33px; gap: 14px }
+.primary {
+  border-radius: 36px;
+  min-width: 174px;
+  background: var(--accent);
+  color: white;
+  height: 54px;
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px #ae491f38;
+  gap: 10px;
+}
+.primary:enabled:hover { color: white; background: #ca4921; transform: translateY(-2px) }
+.reset { width: 54px; height: 54px; border-radius: 50%; background: #fffaf0ec; box-shadow: 0 3px 9px #56402b1a }
+.reset:hover { background: white }
+.expanded { width: 100%; padding: 0 }
+.expanded .scene { height: 100dvh; border-radius: 0 }
+.expanded .scene::before { width: max(100%, min(126%, 236dvh)) }
+.expanded .clock { font-size: min(23vw, 22vh) }
+
+.tasks { margin: 29px auto 0 }
+h2 { gap: 10px; font-size: 20px }
+small { font-weight: 400; font-size: 14px; color: var(--muted) }
+h2 small { font: 15px "Segoe UI", sans-serif; margin-left: 2px }
+.add { font-size: 15px; color: #c4451e; font-weight: 600; gap: 6px; padding: 0 6px }
+.add:hover { transform: translateY(-2px) }
+ul { padding: 0; display: grid; gap: 10px; margin-top: 15px }
+li {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+  padding: 3px 11px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  transition: border-color .2s;
+}
+li:has(.task-name:enabled:hover) { border-color: #eab49b }
+li.current { border-color: #f1ad8e; background: #fff6ef }
+.check { min-width: 44px }
+.check span { width: 21px; height: 21px; border-radius: 50%; border: 1.6px solid #b9b9b4 }
+.check:hover span, .current .check span { border-color: var(--accent) }
+.done .check span { color: white; background: #8aa499; border-color: #8aa499 }
+.task-name { justify-content: flex-start; flex: 1; min-width: 0; padding: 0 10px; align-self: stretch }
+.done .task-name { color: #8d8b85; text-decoration: line-through }
+.count { gap: 7px; font-size: 14px; color: #77766e; margin-right: 17px; white-space: nowrap }
+.current .count, .bars { color: var(--accent) }
+.bars { display: flex; height: 16px; gap: 2px; align-items: center; margin-left: 5px }
+.bars b { height: 9px; width: 3px; background: currentColor; border-radius: 3px }
+.bars b:nth-child(2) { height: 16px; animation-delay: -.5s }
+.bars b:last-child { height: 12px; animation-delay: -.8s }
+.running .bars b { animation-name: pulse; animation-duration: 1s; animation-iteration-count: infinite }
+@keyframes pulse { 50% { transform: scaleY(.4) } }
+
+dialog {
+  width: min(410px, 92%);
+  max-height: 85dvh;
+  color: inherit;
+  border: none;
+  border-radius: 22px;
+  padding: 0;
+  box-shadow: 0 20px 70px #38230e20;
+}
+dialog::backdrop { background: #231a1466 }
+form { padding: 18px 26px 26px }
+.dialog-heading { margin-bottom: 14px }
+.dialog-heading button { margin-right: -10px }
+label { display: grid; gap: 7px; font-size: 15px; margin: 14px auto }
+input { border: 1px solid #d8d5cd; border-radius: 9px; padding: 11px; min-width: 0 }
+.actions { margin-top: 24px; gap: 24px; justify-content: flex-end; font-size: 15px }
+.actions .primary { height: 44px; min-width: 96px; font-size: 15px }
+.delete { margin-right: auto; color: #b53e1e }
+.record { padding: 14px 0; gap: 15px; border-top: 1px solid var(--border); overflow-wrap: anywhere }
+.record strong { white-space: nowrap }
+.record small { display: block; margin-top: 5px }
+.empty { color: var(--muted); text-align: center; font-size: 15px; padding: 30px 0 }
+[role=status] {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); padding: 14px 22px;
+  width: max-content; max-width: 90%; border-radius: 16px; background: #2b3935; color: white;
+}
+
+@media (max-width: 760px) {
+  main { width: calc(100% - 32px) }
+  header { height: 78px }
+  h1 { font-size: 19px; gap: 7px }
+  nav { gap: 3px }
+  nav button:first-child::after { margin-left: 5px }
+  .scene { height: 396px; border-radius: 20px; padding-bottom: 55px }
+  .expand { top: 3px; right: 2px }
+  .modes button { width: min(20vw, 74px); min-height: 38px; font-size: 14px }
+  .clock { font-size: min(22vw, 95px); margin: 21px 0 12px }
+  .subject { max-width: 81%; font-size: 14px }
+  .controls { margin-top: 30px; gap: 12px }
+  .primary { min-width: 148px; height: 49px; font-size: 16px }
+  .reset { width: 49px; height: 49px }
+  .tasks { margin-top: 18px }
+  h2 { font-size: 18px; gap: 6px }
+  .add { font-size: 14px; padding: 0 }
+  ul { margin-top: 8px }
+  li { padding: 0 2px; min-height: 66px }
+  .task-name { font-size: 14px; padding: 0 5px 0 0; gap: 4px }
+  .task-name span { white-space: normal; overflow-wrap: anywhere; text-align: left; margin: 10px 0 }
+  .count { margin: 0; font-size: 13px; gap: 4px }
+  .bars { margin-left: 1px }
+}
+@media (max-width: 360px) {
+  .bars, .count svg { display: none }
+}
+@media (max-height: 420px) {
+  .expanded .scene { padding: 0; height: max(100dvh, 300px) }
+  .expanded .clock { margin: 8px 0 }
+  .expanded .controls { margin-top: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important }
+}
